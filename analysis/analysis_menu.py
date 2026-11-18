@@ -123,7 +123,7 @@ class AnalysisMenu:
         try:
             # Lazy import: UMAP / numba take several seconds to load. Only paid
             # when the user actually selects this action, not on menu entry.
-            from . import DimRed
+            from .dim_red import DimRed
             dimred = DimRed(device)
             dimred()
         except Exception as e:
