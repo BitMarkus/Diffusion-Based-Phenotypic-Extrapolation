@@ -31,6 +31,7 @@ A dual-pipeline framework for label-free fibroblast classification and diffusion
    - [4.5 Merge Images from Folders](#45-merge-images-from-folders)
    - [4.6 Sort Images by Frame](#46-sort-images-by-frame)
    - [4.7 Sort Images by Seed](#47-sort-images-by-seed)
+   - [4.8 Sort Images by Split Info](#48-sort-images-by-split-info)
 5. [Preprocessing](#5-preprocessing)
    - [5.1 Export CZI Mosaic Files](#51-export-czi-mosaic-files)
    - [5.2 Generate Captions](#52-generate-captions)
@@ -999,6 +1000,7 @@ Key properties of `split_info.json`:
 - **Real images only**: Synthetic images are filtered out before recording. This is enforced by the `is_synthetic_image()` check, which detects synthetic filenames by their `s<digit>...` pattern.
 - **Disjoint splits**: The validation and test sets are guaranteed to be non-overlapping. If any image appears in both, the script corrects the overlap before writing the file.
 - **Consumed by downstream steps**: Both the test evaluation in this module (2.2) and the Confidence Analyzer (2.3) read `split_info.json` to determine which images belong to which split.
+- **Physical separation**: To obtain the validation and test images of a fold as separate folders (e.g., to train a new model with checkpoint selection on the validation images only), use the utility **Sort Images by Split Info** (Section 4.8).
 
 Example structure of the file:
 
@@ -1778,7 +1780,7 @@ For a well-trained classifier, WT and KO groups typically show partial overlap w
 
 All utilities read from `input/` and write to `output/` (or a subfolder thereof). Since they operate directly on files, it is recommended to work on a copy of your data when experimenting with unfamiliar utilities.
 
-The module contains seven actions:
+The module contains eight actions:
 
 | # | Action | Purpose |
 |---|--------|---------|
@@ -1789,6 +1791,7 @@ The module contains seven actions:
 | 5 | Merge Images from Folders | Copy images with a folder-name prefix into one folder |
 | 6 | Sort Images by Frame | Organize morphing series by frame number |
 | 7 | Sort Images by Seed | Organize images by their generation seed to separate morphing series |
+| 8 | Sort Images by Split Info | Copy the images of the held-out cell lines into validation and test folders as recorded in `split_info.json` |
 
 ---
 
@@ -2354,6 +2357,135 @@ Files that do not match either pattern are reported and skipped. The utility pri
    Organize images? (yes/no): yes
    Created 2000 seed folders
    ```
+
+---
+
+### 4.8 Sort Images by Split Info
+
+**Description**: Copies the real images of the two held-out cell lines of a cross-validation fold into four folders — `WT_val`, `WT_test`, `KO_val` and `KO_test` — exactly as recorded in the fold's `split_info.json` (Section 2.2).
+
+The cross-validation records the validation/test split only as a list of filenames; the images themselves stay together in one folder per class. This utility turns the recorded split into a physical folder structure. The main use case is **reusing a fold's split in a new experiment**, for example:
+
+- Training a CNN on synthetic images and selecting the checkpoint on the validation images of a fold, while evaluating it only on the test images of the same fold
+- Evaluating several models on the identical test images, so that their results can be compared directly
+- Inspecting or archiving the exact images that a published fold used for validation and testing
+
+Since validation and test images come from the same two held-out cell lines, both sets are unseen by any model trained on the remaining lines. Note that the split is random at the image level, so neighboring tiles from the same petri dish can end up in validation and test.
+
+#### Important — Split Info Format
+
+The utility reads the file named by `util_sort_split_info_name` (default `split_info.json`) from `input/`. Both file types written by this project are supported:
+
+| Source | Validation section | Test section | Other sections |
+|--------|--------------------|--------------|----------------|
+| Cross-validation (Section 2.2) | `"validation"` | `"test"` | `"metadata"` is ignored |
+| Single training (Section 1.3) | `"val"` | `"test"` | `"train"`, `"counts"` etc. are ignored |
+
+Each section must contain a `"WT"` and a `"KO"` list of **filenames** (no paths). The images are matched by filename only, so the names of the folders in `input/` do not matter.
+
+#### Required Folder Structure
+
+```plaintext
+input/
+├── split_info.json
+├── WT/
+│   ├── WT_1618-02-01_y0_x1_z3.png
+│   ├── WT_1618-02-01_y0_x2_z3.png
+│   └── ...
+└── KO/
+    ├── KO_1096-01-01_y0_x11_z3.png
+    ├── KO_1096-01-01_y0_x13_z3.png
+    └── ...
+```
+
+Copy the image folders of the two held-out cell lines of the fold (e.g., from `data/test/`) together with the fold's `split_info.json` (from `output/cross_validation/dataset_XX/`) into `input/`. The images are searched recursively, so subfolders of any name and depth are allowed. Filenames must be unique across all subfolders.
+
+#### Output
+
+```plaintext
+output/
+├── WT_val/
+│   ├── WT_1618-02-01_y0_x1_z3.png
+│   └── ...
+├── WT_test/
+│   ├── WT_1618-02-01_y0_x2_z3.png
+│   └── ...
+├── KO_val/
+│   ├── KO_1096-01-01_y10_x18_z5.png
+│   └── ...
+└── KO_test/
+    ├── KO_1096-01-01_y0_x11_z3.png
+    └── ...
+```
+
+Images are **copied**, not moved, so `input/` remains unchanged.
+
+#### Checks
+
+Before copying, the utility reports:
+
+- The number of images expected per output folder, according to `split_info.json`
+- Images listed in `split_info.json` but not found in `input/` (these are skipped)
+- Images found in `input/` but not listed in `split_info.json` (these are not copied)
+- Duplicate filenames in `input/` — if any are found, the utility stops, because the images could not be assigned unambiguously
+
+After copying, the utility verifies that each output folder contains **exactly** the images listed in `split_info.json` and that no image is listed in both validation and test. Since existing files in `output/` are not deleted, **empty `output/` before processing the next fold**; otherwise the verification reports a mismatch.
+
+#### Expected Outcome
+
+For a fold with a 30/70 validation/test split (see Section 2.2):
+
+| Parameter | Typical Value |
+|-----------|---------------|
+| Input images | All images of the two held-out lines (e.g., 5,189) |
+| Output folders | 4 |
+| Images in `WT_val` / `KO_val` | ≈ 30% of each line |
+| Images in `WT_test` / `KO_test` | ≈ 70% of each line |
+
+#### Example Workflow
+
+1. Copy the WT and KO image folders of the two held-out cell lines and the fold's `split_info.json` into `input/`
+2. Make sure `output/` is empty
+3. Configure `settings.py`:
+   ```python
+   util_sort_split_info_name = "split_info.json"
+   util_sort_split_verbose = True
+   ```
+4. Run the program and select **4 → 8**:
+   ```plaintext
+   :SORT IMAGES BY SPLIT INFO:
+     Input: input/ (WT and KO folders of the held-out lines + split_info.json)
+     Output: output/ (WT_val, WT_test, KO_val, KO_test)
+     Note: This copies images, does NOT move them.
+
+   SPLIT INFO STATISTICS
+   Images expected per output folder (from split_info.json):
+     WT_val  :   768 images
+     KO_val  :   788 images
+     WT_test :  1825 images
+     KO_test :  1808 images
+     Total   :  5189 images
+
+   Images found in input folder: 5189
+   Listed in split info but not found: 0
+   Found but not listed in split info: 0
+   Duplicate file names in input folder: 0
+
+   Organize images? (yes/no): yes
+     WT_val: 768 images copied
+     KO_val: 788 images copied
+     WT_test: 1825 images copied
+     KO_test: 1808 images copied
+
+   Verifying output folders...
+     WT_val: OK (768 images)
+     KO_val: OK (788 images)
+     WT_test: OK (1825 images)
+     KO_test: OK (1808 images)
+
+   Verification passed.
+   ```
+5. Repeat for each fold, emptying `output/` in between
 
 ---
 

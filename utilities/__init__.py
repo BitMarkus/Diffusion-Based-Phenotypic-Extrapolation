@@ -10,6 +10,7 @@ from utilities.dataset_subtraction import DatasetSubtractor
 from utilities.merge_images_from_folders import ImageCollector
 from utilities.sort_images_by_frame import ImageOrganizerByFrame
 from utilities.sort_images_by_seed import ImageOrganizerBySeed
+from utilities.sort_images_by_split_info import ImageOrganizerBySplitInfo
 
 __all__ = [
     'DatasetMerger',
@@ -18,5 +19,6 @@ __all__ = [
     'DatasetSubtractor',
     'ImageCollector',
     'ImageOrganizerByFrame',
-    'ImageOrganizerBySeed'
+    'ImageOrganizerBySeed',
+    'ImageOrganizerBySplitInfo'
 ]

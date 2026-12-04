@@ -12,7 +12,8 @@ from . import (
     DatasetSubtractor,
     ImageCollector,
     ImageOrganizerByFrame,
-    ImageOrganizerBySeed
+    ImageOrganizerBySeed,
+    ImageOrganizerBySplitInfo
 )
 
 class Utilities:
@@ -57,6 +58,10 @@ class Utilities:
         # Sort Images by Seed settings
         self.sort_seed_verbose = setting.get("util_sort_seed_verbose", True)
 
+        # Sort Images by Split Info settings
+        self.sort_split_info_name = setting.get("util_sort_split_info_name", "split_info.json")
+        self.sort_split_verbose = setting.get("util_sort_split_verbose", True)
+
     #############################################################################################################
     # METHODS
 
@@ -71,7 +76,8 @@ class Utilities:
             print("5) Merge Images from Folders (Collect with folder prefix)")
             print("6) Sort Images by Frame (Organize morphing series by frame)")
             print("7) Sort Images by Seed (Organize images by seed)")
-            print("8) Back to Main Menu")
+            print("8) Sort Images by Split Info (Separate held-out lines into val/test)")
+            print("9) Back to Main Menu")
 
             choice = fn.input_int("Please choose: ")
 
@@ -90,6 +96,8 @@ class Utilities:
             elif choice == 7:
                 self._run_sort_images_by_seed()
             elif choice == 8:
+                self._run_sort_images_by_split_info()
+            elif choice == 9:
                 print("\nReturning to main menu...")
                 break
             else:
@@ -296,6 +304,35 @@ class Utilities:
             confirm2 = input("\nOrganize images? (yes/no): ").strip().lower()
             if confirm2 in ['yes', 'y']:
                 organizer.organize_images_by_seed()
+            else:
+                print("Operation cancelled.")
+        except Exception as e:
+            print(f"Error during execution: {e}")
+            import traceback
+            traceback.print_exc()
+
+    # Run the Sort Images by Split Info utility.
+    def _run_sort_images_by_split_info(self) -> None:
+        print("\n:SORT IMAGES BY SPLIT INFO:")
+        print(f"  Input: input/ (WT and KO folders of the held-out lines + {self.sort_split_info_name})")
+        print("  Output: output/ (WT_val, WT_test, KO_val, KO_test)")
+        print("  Note: This copies images, does NOT move them.")
+        print()
+
+        confirm = input("Continue? (yes/no): ").strip().lower()
+        if confirm not in ['yes', 'y']:
+            print("Operation cancelled.")
+            return
+
+        try:
+            organizer = ImageOrganizerBySplitInfo(
+                split_info_name=self.sort_split_info_name,
+                verbose=self.sort_split_verbose
+            )
+            organizer.print_statistics()
+            confirm2 = input("\nOrganize images? (yes/no): ").strip().lower()
+            if confirm2 in ['yes', 'y']:
+                organizer()
             else:
                 print("Operation cancelled.")
         except Exception as e:

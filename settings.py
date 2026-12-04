@@ -84,7 +84,7 @@ setting = {
     #   output/train/<timestamp>/seed_<NN>/
     # Single-seed runs use the standard output folder:
     #   output/train/<timestamp>/
-    "ds_shuffle_seed": 42,    # [42, 43, 44]
+    "ds_shuffle_seed": [42, 43, 44],    # [42, 43, 44]
 
     # How many subprocesses are used to load data in parallel
     "ds_num_workers": 3,    # 3
@@ -125,8 +125,8 @@ setting = {
     # (Section 2.2 of the README) is the only pipeline that performs automatic
     # test evaluation as part of its own run.
     # ---------------------------------------------------------------------------
-    "ds_val_from_train_split": 0.25,    # False
-    "ds_val_from_test_split": False,    # 1.0/0.3
+    "ds_val_from_train_split": False,    # False
+    "ds_val_from_test_split": 1.0,    # 1.0/0.3
 
     ##########################
     # CLASSES AND CELL LINES #
@@ -150,10 +150,10 @@ setting = {
     # codebase and would require systematic changes across nearly every
     # script to rename (see the "Scope and Limitations" chapter in the README).
     # 2 classes (WT and KO):
-    # "classes": ["KO", "WT"],
+    #"classes": ["KO", "WT"],
     # Define cell lines (for dataset generator)
-    # "wt_lines": ["WT_BJ", "WT_LF", "WT_MP", "WT_MW", "WT_NH"],
-    # "ko_lines": ["MMD_155", "MMD_160", "MMD_169", "MMD_177"],
+    #"wt_lines": ["WT_BJ", "WT_LF", "WT_MP", "WT_MW", "WT_NH"],
+    #"ko_lines": ["MMD_155", "MMD_160", "MMD_169", "MMD_177"],
 
     ### TEST PROJECT (FLOWERS) ###
     # "classes": [
@@ -373,7 +373,7 @@ setting = {
     "aug_intense_prob": 0.5,
     "aug_brightness": 0.2,
     "aug_contrast": 0.2,
-    "aug_saturation": 0.2,  # only for RGB images
+    "aug_saturation": 0,  # only for RGB images
     # Gamma correction
     # Gamma = 1: No change. The image looks "natural" (linear brightness)
     # Gamma < 1 (e.g., 0.5): Dark areas get brighter, bright areas stay mostly the same
