@@ -530,6 +530,21 @@ class DimRed:
 
         features, labels = self.extract_features()
 
+        # Save raw CNN features (before dimensionality reduction) for downstream analyses
+        if self.mode == "groups":
+            group_names = {label_val: folder_name for folder_name, (_, label_val) in self.group_mapping.items()}
+        else:
+            group_names = dict(enumerate(self.classes))
+        feat_dir = self.pth_output / "dim_red"
+        feat_dir.mkdir(parents=True, exist_ok=True)
+        feat_path = feat_dir / f"features_{self.mode}_{self.checkpoint_name}.npz"
+        np.savez_compressed(feat_path,
+                            features=features,
+                            labels=labels,
+                            sample_ids=np.array(self.sample_ids),
+                            group_names=np.array([group_names.get(int(l), str(l)) for l in labels]))
+        print(f"  ✓ Saved raw features to {feat_path}")
+
         print(f"\nExtracted features: {features.shape}")
         unique_labels, counts = np.unique(labels, return_counts=True)
         print(f"Labels: {dict(zip(unique_labels, counts))}")

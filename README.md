@@ -1707,6 +1707,7 @@ input/
 
 ```plaintext
 output/dim_red/
+├── features_groups_[checkpoint].npz
 ├── umap_groups_[checkpoint]_[palette].png
 ├── umap_groups_[checkpoint]_embedding.csv
 ├── umap_groups_[checkpoint]_params.json
@@ -1719,6 +1720,25 @@ Each method produces:
 - A **scatter plot** colored by group or class
 - An **embedding CSV** with per-sample coordinates and labels
 - A **parameters JSON** recording the method settings
+
+In addition, every run saves the **raw CNN features** before dimensionality reduction to `features_[mode]_[checkpoint].npz`, once per run and independent of the selected methods. These are the 1024-dimensional DenseNet-121 feature vectors (output of `.features`, global average pooled) that all reduction methods use as input. The file allows quantitative analyses in the original feature space, for example distances, projections onto a class axis, or trajectory directions, which 2D embeddings such as UMAP or t-SNE do not preserve.
+
+| Array | Shape | Content |
+|-------|-------|---------|
+| `features` | `(n_samples, 1024)` | Feature vector per image |
+| `labels` | `(n_samples,)` | Numeric class or group label |
+| `sample_ids` | `(n_samples,)` | Image file name (`groups` mode); `sample_<i>` otherwise |
+| `group_names` | `(n_samples,)` | Folder name of the group (`groups` mode) or class name (`train`/`test` mode) |
+
+The rows of all arrays refer to the same image. In `groups` mode, file names are assigned in the order of the prediction DataLoader, which does not shuffle (`shuffle=False`).
+
+Loading the file:
+```python
+import numpy as np
+data = np.load("output/dim_red/features_groups_[checkpoint].npz")
+features, labels = data["features"], data["labels"]
+sample_ids, group_names = data["sample_ids"], data["group_names"]
+```
 
 #### Expected Outcome
 
