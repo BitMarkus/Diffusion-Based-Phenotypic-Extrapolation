@@ -2409,12 +2409,12 @@ Each section must contain a `"WT"` and a `"KO"` list of **filenames** (no paths)
 input/
 ├── split_info.json
 ├── WT/
-│   ├── WT_1618-02-01_y0_x1_z3.png
-│   ├── WT_1618-02-01_y0_x2_z3.png
+│   ├── CLN7-C4-01_y0_x1_z3.png
+│   ├── CLN7-C4-01_y0_x2_z3.png
 │   └── ...
 └── KO/
-    ├── KO_1096-01-01_y0_x11_z3.png
-    ├── KO_1096-01-01_y0_x13_z3.png
+    ├── CLN7-1-01_y0_x11_z3.png
+    ├── CLN7-1-01_y0_x13_z3.png
     └── ...
 ```
 
@@ -2425,16 +2425,16 @@ Copy the image folders of the two held-out cell lines of the fold (e.g., from `d
 ```plaintext
 output/
 ├── WT_val/
-│   ├── WT_1618-02-01_y0_x1_z3.png
+│   ├── CLN7-C4-01_y0_x1_z3.png
 │   └── ...
 ├── WT_test/
-│   ├── WT_1618-02-01_y0_x2_z3.png
+│   ├── CLN7-C4-01_y0_x2_z3.png
 │   └── ...
 ├── KO_val/
-│   ├── KO_1096-01-01_y10_x18_z5.png
+│   ├── CLN7-1-01_y10_x18_z5.png
 │   └── ...
 └── KO_test/
-    ├── KO_1096-01-01_y0_x11_z3.png
+    ├── CLN7-1-01_y0_x11_z3.png
     └── ...
 ```
 

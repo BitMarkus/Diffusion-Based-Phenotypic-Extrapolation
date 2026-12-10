@@ -137,10 +137,13 @@ setting = {
     # 2 classes (WT and KO):
     "classes": ["KO", "WT"],
     # 9 classes (one for each cell line):
-    # "classes": ["KO_1096-01", "KO_1618-01", "KO_BR2986", "KO_BR3075", "WT_1618-02", "WT_JG", "WT_JT", "WT_KM", "WT_MS"],
+    # "classes": ["CLN7-1", "CLN7-2", "CLN7-3", "CLN7-4", "CLN7-C1", "CLN7-C2", "CLN7-C3", "CLN7-C4", "CLN7-C5"],
     # Define cell lines (for dataset generator)
-    "wt_lines": ["WT_1618-02", "WT_JG", "WT_JT", "WT_KM", "WT_MS"],
-    "ko_lines": ["KO_1096-01", "KO_1618-01", "KO_BR2986", "KO_BR3075"],
+    # Cell lines are given with the anonymised names used in the paper (Table 1).
+    # The order of the two lists defines the fold numbering of the cross-validation:
+    # fold k is the k-th (WT, KO) pair of product(wt_lines, ko_lines), e.g. fold 1 = CLN7-C4 / CLN7-1.
+    "wt_lines": ["CLN7-C4", "CLN7-C2", "CLN7-C3", "CLN7-C1", "CLN7-C5"],
+    "ko_lines": ["CLN7-1", "CLN7-4", "CLN7-3", "CLN7-2"],
 
     ### PROJECT 2 (MDD) ###
     # Define classes:
@@ -152,8 +155,8 @@ setting = {
     # 2 classes (WT and KO):
     #"classes": ["KO", "WT"],
     # Define cell lines (for dataset generator)
-    #"wt_lines": ["WT_BJ", "WT_LF", "WT_MP", "WT_MW", "WT_NH"],
-    #"ko_lines": ["MMD_155", "MMD_160", "MMD_169", "MMD_177"],
+    #"wt_lines": ["MDD-C1", "MDD-C2", "MDD-C3", "MDD-C4", "MDD-C5"],
+    #"ko_lines": ["MDD-1", "MDD-2", "MDD-3", "MDD-4"],
    
     ###############
     # CHECKPOINTS #
@@ -558,15 +561,15 @@ setting = {
 
     # Caption Generator
     # Caption mode: "cell_line_only", "phenotype_only", or "both"
-    # cell_line_only: "KO_1096-01 cells, grayscale"
+    # cell_line_only: "CLN7-1 cells, grayscale"
     # phenotype_only: "knockout cells, grayscale"
-    # both: "KO_1096-01 knockout cells, grayscale"
+    # both: "CLN7-1 knockout cells, grayscale"
     "preproc_caption_mode": "phenotype_only",
     # Overwrite existing caption files
     "preproc_caption_overwrite": True,
     # Cell line definitions
-    "preproc_caption_wt_lines": ["WT_1618-02", "WT_JG", "WT_JT", "WT_KM", "WT_MS"],
-    "preproc_caption_ko_lines": ["KO_1096-01", "KO_1618-01", "KO_BR2986", "KO_BR3075"],
+    "preproc_caption_wt_lines": ["CLN7-C4", "CLN7-C2", "CLN7-C3", "CLN7-C1", "CLN7-C5"],
+    "preproc_caption_ko_lines": ["CLN7-1", "CLN7-4", "CLN7-3", "CLN7-2"],
     # Image extensions to process
     "preproc_caption_image_extensions": ['.png', '.jpg', '.jpeg', '.bmp', '.tiff', '.tif', '.webp'],
 
@@ -915,7 +918,7 @@ setting = {
     # False: No axis labels (cleaner)
     "export_cm_show_axis_labels": True,
     # Show per-class accuracy on y-axis labels
-    # Example: "KO_1096-01\n(93.1%)" shows class name with accuracy
+    # Example: "CLN7-1\n(93.1%)" shows class name with accuracy
     # True: Shows accuracy in labels (informative)
     # False: Shows only class names (cleaner)
     "export_cm_show_per_class_acc": False,

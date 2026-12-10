@@ -4,9 +4,9 @@
 
 """
 Caption modes:
-  1. CELL_LINE_ONLY: "WT_JG cells, grayscale"
+  1. CELL_LINE_ONLY: "CLN7-C2 cells, grayscale"
   2. PHENOTYPE_ONLY: "wildtype cells, grayscale" 
-  3. BOTH: "WT_JG wildtype cells, grayscale"
+  3. BOTH: "CLN7-C2 wildtype cells, grayscale"
 """
 
 # ===== Standard Library Imports =====
@@ -49,8 +49,8 @@ class CaptionGenerator:
         self.verbose = verbose
 
         # Cell line definitions from settings
-        self.wt_lines = setting.get('preproc_caption_wt_lines', ["WT_1618-02", "WT_JG", "WT_JT", "WT_KM", "WT_MS"])
-        self.ko_lines = setting.get('preproc_caption_ko_lines', ["KO_1096-01", "KO_1618-01", "KO_BR2986", "KO_BR3075"])
+        self.wt_lines = setting.get('preproc_caption_wt_lines', ["CLN7-C4", "CLN7-C2", "CLN7-C3", "CLN7-C1", "CLN7-C5"])
+        self.ko_lines = setting.get('preproc_caption_ko_lines', ["CLN7-1", "CLN7-4", "CLN7-3", "CLN7-2"])
         self.all_lines = self.wt_lines + self.ko_lines
 
         # Image extensions to process

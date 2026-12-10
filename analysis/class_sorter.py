@@ -1233,32 +1233,32 @@ class ClassSorter:
 
                 if self.filter_mode == 'confidence_only':
                     if self.selection_mode == 'interval':
-                        f.write("Example: image_name_conf95-in-interval-KO_1096-01.png\n")
+                        f.write("Example: image_name_conf95-in-interval-CLN7-1.png\n")
                         f.write("  - conf95: 95% confidence (softmax probability)\n")
                         f.write("  - in-interval: Indicates image falls within the specified confidence interval\n")
-                        f.write("  - KO_1096-01: Predicted class\n")
+                        f.write("  - CLN7-1: Predicted class\n")
                     else:
-                        f.write("Example: image_name_conf95-KO_1096-01.png\n")
+                        f.write("Example: image_name_conf95-CLN7-1.png\n")
                         f.write("  - conf95: 95% confidence (softmax probability)\n")
-                        f.write("  - KO_1096-01: Predicted class\n")
+                        f.write("  - CLN7-1: Predicted class\n")
 
                 elif self.filter_mode == 'logits_only':
-                    f.write("Example: image_name_logit3.2-KO_1096-01.png\n")
+                    f.write("Example: image_name_logit3.2-CLN7-1.png\n")
                     f.write("  - logit3.2: Maximum logit value (raw model output)\n")
-                    f.write("  - KO_1096-01: Predicted class\n")
+                    f.write("  - CLN7-1: Predicted class\n")
 
                 elif self.filter_mode == 'combined':
                     if self.selection_mode == 'interval':
-                        f.write("Example: image_name_conf95-in-interval_logit3.2-KO_1096-01.png\n")
+                        f.write("Example: image_name_conf95-in-interval_logit3.2-CLN7-1.png\n")
                         f.write("  - conf95: 95% confidence (softmax probability)\n")
                         f.write("  - in-interval: Indicates image falls within the specified confidence interval\n")
                         f.write("  - logit3.2: Maximum logit value (raw model output)\n")
-                        f.write("  - KO_1096-01: Predicted class\n")
+                        f.write("  - CLN7-1: Predicted class\n")
                     else:
-                        f.write("Example: image_name_conf95_logit3.2-KO_1096-01.png\n")
+                        f.write("Example: image_name_conf95_logit3.2-CLN7-1.png\n")
                         f.write("  - conf95: 95% confidence (softmax probability)\n")
                         f.write("  - logit3.2: Maximum logit value (raw model output)\n")
-                        f.write("  - KO_1096-01: Predicted class\n")
+                        f.write("  - CLN7-1: Predicted class\n")
 
                 f.write("\n")
 

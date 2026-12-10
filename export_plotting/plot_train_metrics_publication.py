@@ -2503,15 +2503,15 @@ if __name__ == "__main__":
     # For CROSS-VALIDATION #
     ########################
 
-    # TENSORBOARD_LOGDIR = r"D:\CLN7 AI - Results\ACV&CA\acv&ca_6_augment_ADAMW_val_from_test\Training10_PAPER\acv_results\logs"
+    # TENSORBOARD_LOGDIR = r"path\to\cross_validation\acv_results\logs"
     # PROBABILITY_DIR = None
-    # ANALYZER_CSV = r"D:\CLN7 AI - Results\ACV&CA\acv&ca_6_augment_ADAMW_val_from_test\Training10_PAPER\ca_results_correct_80-100%_bal_acc\used_checkpoints.csv"
+    # ANALYZER_CSV = r"path\to\cross_validation\ca_results\used_checkpoints.csv"
 
     #######################
     # For SINGLE TRAINING #
     #######################
 
-    TENSORBOARD_LOGDIR = r"D:\CLN7 AI - Paper\Data\9cl_CNN_Training\Training 2\logs\20260522-082550"
+    TENSORBOARD_LOGDIR = r"path\to\training\logs"
     PROBABILITY_DIR = TENSORBOARD_LOGDIR + r"\probabilities"
     ANALYZER_CSV = None
 
