@@ -1,0 +1,42 @@
+{
+  "title": "Diffusion-Based Phenotypic Extrapolation: code for CNN classification, diffusion-based morphing series and phenotype analysis of CLN7 fibroblasts (v1.2-paper)",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "version": "v1.2-paper",
+  "creators": [
+    {
+      "name": "Reichold, Markus",
+      "affiliation": "University of Regensburg, Medical Cell Biology"
+    }
+  ],
+  "description": "<p>This repository contains the code used for the analyses in the preprint \"Diffusion-Based Phenotypic Extrapolation\", which studies disease-associated morphology of fibroblasts from patients with neuronal ceroid lipofuscinosis type 7 (CLN7, MFSD8) in label-free differential interference contrast (DIC) microscopy images.</p>\n<p>The code covers:<br>- Preprocessing of microscopy images (CZI to PNG conversion, tiling, caption generation)<br>- Training and evaluation of CNN classifiers (DenseNet-121) for WT vs. CLN7 (KO) classification, including leave-one-cell-line-out cross-validation with internal-validation and split validation/test protocols<br>- Confidence analysis across cross-validation folds and construction of the high-confidence dataset<br>- Generation of morphing series with a LoRA-finetuned FLUX.1-dev model via ComfyUI, by interpolating and extrapolating the conditioning embeddings of class-specific prompts<br>- Characterization of morphing series with classifiers (class fractions per frame, Grad-CAM, dimensionality reduction with UMAP, t-SNE, TriMAP and PaCMAP, export of CNN features)<br>- Training of CNN classifiers on synthetic images and evaluation on held-out donors<br>- Utilities for dataset handling and publication figures</p>\n<p>This release (v1.2-paper) is the version used for the preprint. It supersedes v1.1-paper, which contained an incorrect initial learning rate in settings.py (train_init_lr = 4e-4); the value used for all analyses in the paper is 1e-4, as stated in the manuscript. No other code was changed. Cell lines are referred to by the anonymised names used in the paper. Development continues on the main branch of the GitHub repository. Image data are available from the corresponding author upon reasonable request.</p>",
+  "keywords": [
+    "CLN7",
+    "MFSD8",
+    "neuronal ceroid lipofuscinosis",
+    "lysosomal storage disorder",
+    "fibroblasts",
+    "DIC microscopy",
+    "CNN classification",
+    "diffusion models",
+    "FLUX.1",
+    "LoRA",
+    "morphing series",
+    "explainability"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/BitMarkus/Diffusion-Based-Phenotypic-Extrapolation/tree/v1.2-paper",
+      "relation": "isSupplementTo",
+      "resource_type": "software",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25042959",
+      "relation": "isSupplementedBy",
+      "resource_type": "software",
+      "scheme": "doi"
+    }
+  ]
+}
