@@ -36,7 +36,7 @@ setting = {
     # ADAM: 0.0001 (1e-4) - 0.0003 (3e-4)
     # ADAMW: 0.0001 (3e-4) - 0.0005 (5e-4)
     # SGD: 0.01-0.001, 0.0001 (1e-4) for pretrained weights!
-    "train_init_lr": 4e-4,  
+    "train_init_lr": 1e-4,  
     # Weight decay = L2 regularization
     # ADAM: 1e-4 (0.0001) - 1e-3 (0.001): 1e-4
     # ADAMW: 1e-3 (0.001) - 1e-2 (0.01): 1e-3
