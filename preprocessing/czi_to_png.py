@@ -92,9 +92,6 @@ def main() -> None:
                 # Image processing #
                 ####################
 
-                for idx, img in enumerate(z_slices):
-                    z_slices[idx] = fn.reduce_noise(img)
-
                 sharpest_image = fn.percentile_normalization(sharpest_image)
                 sharpest_image = fn.convert_to_8bit(sharpest_image)
                 sharpest_image = fn.pil_from_np(sharpest_image)

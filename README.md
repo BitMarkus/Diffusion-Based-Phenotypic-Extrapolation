@@ -2524,7 +2524,7 @@ The module contains two actions:
 
 ### 5.1 Export CZI Mosaic Files
 
-**Description**: Converts Zeiss `.czi` files into individual PNG images suitable for CNN training. For **mosaic files** — which are the primary use case of this utility — each tile is extracted as a separate image. For each tile, a central square region is cut out, the sharpest z-plane is selected (or a user-defined one is used), noise reduction and percentile normalization are applied, and the result is saved as a grayscale PNG.
+**Description**: Converts Zeiss `.czi` files into individual PNG images suitable for CNN training. For **mosaic files** — which are the primary use case of this utility — each tile is extracted as a separate image. For each tile, a central square region is cut out, the sharpest z-plane is selected (or a user-defined one is used), percentile normalization is applied, and the result is saved as a grayscale PNG.
 
 #### Scope and Limitations
 

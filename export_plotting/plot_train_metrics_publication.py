@@ -721,6 +721,11 @@ class TensorBoardPlotter:
         for ef in all_event_files:
             parent = ef.parent
 
+            # add_scalars() writes F1 into Metrics_F1_* subfolders of each run.
+            # Assign these files to their own run, not to a shared F1 pseudo-run.
+            if parent.name.startswith("Metrics_F1_"):
+                parent = parent.parent
+
             if parent.name == "logs" and parent.parent.name.startswith("dataset_"):
                 folders[parent.parent].append(ef)
             elif parent.name == "logs" and parent.parent.name.startswith("ds"):
@@ -977,7 +982,7 @@ class TensorBoardPlotter:
                     continue
 
             elif 'auc' in tag_lower:
-                if 'class' in tag_lower:
+                if tag_lower.startswith('metrics/auc/') or 'class' in tag_lower:
                     parts = tag.split('/')
                     class_name = parts[-1] if parts else 'unknown'
                     metric_name = f'auc_class_{class_name}'
@@ -985,7 +990,7 @@ class TensorBoardPlotter:
                     metric_name = 'auc'
 
             elif 'ap' in tag_lower or 'average_precision' in tag_lower:
-                if 'class' in tag_lower:
+                if tag_lower.startswith('metrics/ap/') or 'class' in tag_lower:
                     parts = tag.split('/')
                     class_name = parts[-1] if parts else 'unknown'
                     metric_name = f'ap_class_{class_name}'
@@ -1421,7 +1426,7 @@ class TensorBoardPlotter:
 
             print(f"✓ Merged F1 data into {len([r for r in self.runs_data.keys() if r.startswith('ds')])} cross-validation runs")
         else:
-            print("  No F1 data found to merge.")
+            print("  F1 data already assigned per run (no separate F1 runs to merge).")
 
         print(f"\n✓ Loaded {len(self.runs_data)} run(s)")
 

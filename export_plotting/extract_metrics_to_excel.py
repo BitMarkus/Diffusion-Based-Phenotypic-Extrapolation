@@ -524,13 +524,14 @@ class TensorBoardExporter:
                 for tag in ea.Tags()['scalars']:
                     events = ea.Scalars(tag)
 
+                    # add_scalars() writes macro and weighted F1 under the same tag
+                    # into separate subfolders, so the folder name tells them apart.
                     if tag == 'Metrics/F1':
-                        s, v = self._extract_metric_from_events(events, 'Macro', 'Macro')
-                        if s:
-                            all_metrics['F1_macro'].extend(zip(s, v))
-                        s, v = self._extract_metric_from_events(events, 'Weighted', 'Weighted')
-                        if s:
-                            all_metrics['F1_weighted'].extend(zip(s, v))
+                        folder = ef.parent.name.lower()
+                        if folder.endswith('macro'):
+                            all_metrics['F1_macro'].extend((e.step, e.value) for e in events)
+                        elif folder.endswith('weighted'):
+                            all_metrics['F1_weighted'].extend((e.step, e.value) for e in events)
                         continue
 
                     s = [e.step for e in events]
@@ -565,10 +566,10 @@ class TensorBoardExporter:
                         mname = 'F1_weighted' if 'weighted' in tag_lower else 'F1_macro'
 
                     elif 'auc' in tag_lower:
-                        mname = 'AUC_overall' if 'class' not in tag_lower else f'AUC_{tag.split("/")[-1]}'
+                        mname = 'AUC_overall' if tag == 'Metrics/AUC' else f'AUC_{tag.split("/")[-1]}'
 
                     elif 'ap' in tag_lower or 'average_precision' in tag_lower:
-                        mname = 'AP_overall' if 'class' not in tag_lower else f'AP_{tag.split("/")[-1]}'
+                        mname = 'AP_overall' if tag == 'Metrics/AP' else f'AP_{tag.split("/")[-1]}'
 
                     elif 'lr' in tag_lower or 'learning_rate' in tag_lower:
                         mname = 'Learning_rate'
